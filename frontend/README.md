@@ -57,3 +57,17 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Grosherey Frontend
+
+The Grosherey frontend was developed using Angular, TypeScript, HTML, and CSS
+
+## Live Website
+https://grosherey-frontend.onrender.com
+
+## Sources and Credits
+
+- Angular setup: INFR3120 course lectures
+- Grosherey logo: Created using Canva
+- Shopping cart icon: Bootsrap
+https://icons.getbootstrap.com/icons/cart-check-fill/

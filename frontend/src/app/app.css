@@ -1,0 +1,40 @@
+.navbar {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: bold;
+    color: royalblue;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 50px;
+    height: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: royalblue;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.footer {
+    background-color: royalblue;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}

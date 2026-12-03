@@ -1,0 +1,105 @@
+.welcome-section {
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: lightblue;
+    padding:85px;
+}
+
+.welcome-test {
+    width: 50px;
+}
+
+.cart-image img {
+    width:250px;
+    height: auto;
+}
+
+.welcome-text h1{
+    font-size: 48px;
+    color: royaleblue;
+    margin-bottom: 20px;
+}
+
+.welcome-text p {
+    font-size: 20px;
+    color: dark grey;
+    line-height: 1.5;
+}
+
+.create-button {
+    background-color: royalblue;
+    color: white;
+    font-size: 20px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.about-section {
+    background-color: white;
+    text-align: center;
+    padding: 65px;
+}
+
+.about-section h2 {
+    color: royalblue;
+    font-size: 30px;
+}
+
+
+.about-section p {
+font-size: 20px;
+line-height: 1.5;
+color: dark gray;
+}
+
+.features-section{
+    background-color: lightblue;
+    padding: 50px;
+    text-align: center;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 250px;
+}
+
+.feature-card h3 {
+    color: royalblue;
+}
+
+@media (max-width: 768px) {
+    .welcome-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+        gap: 20px;
+    }
+
+    .welcome-text {
+        width: 100%;
+    }
+
+    .cart-image img {
+        width: 150px;
+    }
+
+    .about-section {
+        padding: 30px;
+    }
+
+    .features-section {
+        padding: 30px 15px;
+    }
+}

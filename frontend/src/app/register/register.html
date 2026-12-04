@@ -4,15 +4,22 @@
             <h1 class="login-texttitle">Register</h1>
             <a>Welcome to the register page, if you already have account login </a><a class="special-link" href="/login">here.</a>
 
-             <form action="http://localhost:3000/auth/register/newUser" method="post" enctype="application/x-www-form-urlencoded" name="loginForm"> <!-- Sends to login endpoint. -->
+             <form [formGroup]="registerForm" (ngSubmit)="submitRegister()"> <!-- Sends to register endpoint, angular manages this form now. -->
                 <p>
-                    <label for="UserUsername">Username</label><br>
-                    <input id="UserUsername" type="text" name="UserUsername" size="32" required> 
+                    <label for="username">Username</label><br>
+                    <input id="username" type="text" size="32" formControlName="UserUsername" required> 
                 </p>
                 <p>
-                    <label for="UserPassword">Password</label><br>
-                    <input id="UserPassword" type="password" name="UserPassword" size="32" required>  
+                    <label for="password">Password</label><br>
+                    <input id="password" type="password" formControlName="UserPassword" size="32" required>  
                 </p>
                 <p><input type="submit" value="Submit"></p>
             </form>
-        </div>
+
+            @if (infoMessage()){ <!-- Displays server responses -->
+                <p>{{infoMessage()}}</p>
+            }
+
+            @if (errorMessage()){ <!-- Displays server error responses -->
+                <p class="error">{{errorMessage()}}</p>
+            }

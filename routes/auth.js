@@ -8,7 +8,7 @@ const saltRounds = 5 // Determines salt rounds used for bcrypt.
 
 // If the user isn't logged in, send them to the login page
 function requireLogin(req, res, next) {
-    if (!req.session.userID) return res.redirect('/login')
+    if (!req.session.userID) return res.status(401).json('Login before performing this action.')
     next()
 }
 
@@ -86,7 +86,7 @@ router.post('/auth/register/deleteUser', requireLogin, async (req, res) => {
                     await search.deleteOne() // removes the user account + password from the database.
                     await groceryList.deleteMany({owner:ID}) // purges all lists associated with the user.
 
-                   res.status(400).json("Account Deleted")
+                   res.status(200).json("Account Deleted")
                 }else{ //  Bcrypt returned false, they do not match. The user may not delete the account.
                     // Wrong password or username. Do not proceed.
                      res.status(401).json("Incorrect username or password.")

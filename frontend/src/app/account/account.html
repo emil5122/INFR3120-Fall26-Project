@@ -5,9 +5,17 @@
             <h1 class="login-texttitle">Logout</h1>
             <a>Press to logout.</a>
 
-             <form action="http://localhost:3000/auth/logout" method="post" enctype="application/x-www-form-urlencoded" name="logoutForm"> <!-- Sends to logout endpoint. -->
+             <form [formGroup]="logoutForm" (ngSubmit)="submitLogout()"> <!-- Sends to logout endpoint. -->
                 <p><input type="submit" value="Logout"></p>
             </form>
+
+             @if (infoMessage()){ <!-- Displays server responses -->
+                <p>{{infoMessage()}}</p>
+            }
+
+            @if (errorMessage()){ <!-- Displays server error responses -->
+                <p class="error">{{errorMessage()}}</p>
+            }
 
              <h1>Account Management</h1>
              <a>Visit account management to change password or delete account.</a><br>

@@ -7,6 +7,7 @@ const logger = require('morgan');
 const session = require('express-session')
 const cors = require ('cors');
 
+
 const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
 const authRouter = require('./routes/auth');
@@ -21,6 +22,10 @@ let app = express();
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
+app.use(cors({
+  origin: 'http://localhost:4200',
+  credentials: true,
+})) // allows for cross-origin
 app.use(logger('dev'));
 app.use(cors(({origin: 'http://localhost:4200', credentials: true })));
 app.use(express.json());
@@ -33,6 +38,10 @@ app.use(session({
   secret:process.env.SESSION_SECRET, // session signing key, changing will invalidate all sessions (logout)
   resave:false,
   saveUninitialized:false,
+  cookie: {
+    sameSite: 'lax',
+    secure: false,
+  }
 }));
 
 app.use((req,res,next) =>{ // Debug information regarding sessions.

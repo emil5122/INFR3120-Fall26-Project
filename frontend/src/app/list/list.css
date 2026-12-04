@@ -1,0 +1,39 @@
+.list-page {
+max-width: 700px; 
+margin: 40px auto;
+}
+h1, a {
+color: #4169E1;
+}
+
+form, .item { 
+display: flex; 
+gap: 10px; 
+margin-top: 15px;
+}
+
+.item {
+padding: 12 px; 
+background-color: #ADD8E6; 
+border-radius: 8px; 
+align-items: center;
+}
+input {
+padding: 10px ; 
+flex : 1;
+}
+.qty {
+ flex: 0; 
+ width: 70px;
+}
+button { 
+padding: 10px 16px; 
+background-color: #4169E1;
+ color: white; 
+ border: none ; 
+ border-radius : 6px
+}
+
+.delete {
+background :#d9534f
+}

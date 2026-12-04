@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -15,14 +15,17 @@ export class Dashboard {
   lists = signal<any[]>([]);     //holds the user's lists
   newTitle = '';
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private router: Router) {
     this.loadlists();
   }
 
   //GET; load lists  
   loadlists() {
-    this.http.get<any[]>(this.api, this.options)
-    .subscribe(lists => this.lists.set(lists));
+    this.http.get<any[]>(this.api, this.options).subscribe({
+     next: lists => this.lists.set(lists),
+    error: () => this.router.navigate(['/login'])
+  });
+
   }
   //POST; create list
   addList() {

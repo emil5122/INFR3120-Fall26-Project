@@ -1,1 +1,21 @@
-<p>list works!</p>
+@if (list()) {
+  <div class="list-page">
+    <a routerLink="/dashboard">← Back</a>
+    <h1>{{ list().listTitle }}</h1>
+
+    <form (ngSubmit)="addItem()">
+      <input name="item" [(ngModel)]="newItem" placeholder="Item name" />
+      <input name="qty" type="number" [(ngModel)]="newQuantity" class="qty" />
+      <button type="submit">Add</button>
+    </form>
+
+    @for (item of list().listItems; track $index) {
+      <div class="item">
+        <input [(ngModel)]="item.itemName" />
+        <input type="number" [(ngModel)]="item.quantity" class="qty" />
+        <button (click)="saveList()">Save</button>
+        <button class="delete" (click)="deleteItem($index)">Delete</button>
+      </div>
+    }
+  </div>
+}

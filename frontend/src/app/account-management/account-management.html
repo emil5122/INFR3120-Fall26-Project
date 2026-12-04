@@ -3,38 +3,54 @@
             <h1 class="login-texttitle">Password Reset/Account Maintenance</h1>
             <a>This page allows you to reset your password or delete your account.</a><br>
             <a>To reset your password, enter your username, password and new password.</a>
-             <form action="https://localhost:3000/auth/register/updateUser" method="post" enctype="application/x-www-form-urlencoded" name="resetForm"> <!-- Sends to login endpoint. -->
+             <form [formGroup]="changePassword" (ngSubmit)="submitChangePassword()" name="resetForm"> <!-- Sends to login endpoint. -->
                 <p>
                     <label for="UserUsername">Username</label><br>
-                    <input id="UserUsername" type="text" name="UserUsername" size="32" required> 
+                    <input id="UserUsername" type="text" name="UserUsername" formControlName="UserUsername" size="32" required> 
                 </p>
                 <p>
                     <label for="UserPassword">Password</label><br>
-                    <input id="UserPassword" type="password" name="UserPassword" size="32" required>  
+                    <input id="UserPassword" type="password" name="UserPassword" formControlName="UserPassword" size="32" required>  
                 </p>
                 <p>
                     <label for="NewUserPassword">New Password</label><br>
-                    <input id="NewUserPassword" type="password" name="NewUserPassword" size="32" required>  
+                    <input id="NewUserPassword" type="password" name="NewUserPassword" formControlName="NewUserPassword" size="32" required>  
                 </p>
                 <p><input type="submit" value="Reset"></p>
             </form>
             <!-- Displays reset errors -->
+             
+            @if (ChangePasswordIM()){ <!-- Displays server responses -->
+                <p>{{ChangePasswordIM()}}</p>
+            }
+
+            @if (ChangePasswordEM()){ <!-- Displays server error responses -->
+                <p class="error">{{ChangePasswordEM()}}</p>
+            }
 
             <h1>Account Deletion</h1>
             <a>Enter username and password to delete account.</a><br>
             <a class="error">YOU CANNOT UNDO THIS.</a>
-             <form action="http://localhost:3000/auth/register/deleteUser" method="post" enctype="application/x-www-form-urlencoded" name="deleteForm"> <!-- Sends to login endpoint. -->
+             <form [formGroup]="deleteForm" (ngSubmit)="submitDelete()"> <!-- Sends to login endpoint. -->
                 <p>
                     <label for="UserUsername">Username</label><br>
-                    <input id="UserUsername" type="text" name="UserUsername" size="32" required> 
+                    <input id="UserUsername" type="text" name="UserUsername" formControlName="UserUsername" size="32" required> 
                 </p>
                 <p>
                     <label for="UserPassword">Password</label><br>
-                    <input id="UserPassword" type="password" name="UserPassword" size="32" required>  
+                    <input id="UserPassword" type="password" name="UserPassword" formControlName="UserPassword"  size="32" required>  
                 </p>
                 <p><input type="submit" value="Delete my Account"></p>
             </form>
 
             <!-- Displays deletion errors -->
+             
+            @if (DeleteIM()){ <!-- Displays server responses -->
+                <p>{{DeleteIM()}}</p>
+            }
+
+            @if (DeleteEM()){ <!-- Displays server error responses -->
+                <p class="error">{{DeleteEM()}}</p>
+            }
             
         </div>

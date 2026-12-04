@@ -1,1 +1,16 @@
-<p>account works!</p>
+
+
+    <body class ="login-page">
+        <div>
+            <h1 class="login-texttitle">Logout</h1>
+            <a>Press to logout.</a>
+
+             <form action="http://localhost:3000/auth/logout" method="post" enctype="application/x-www-form-urlencoded" name="logoutForm"> <!-- Sends to logout endpoint. -->
+                <p><input type="submit" value="Logout"></p>
+            </form>
+
+             <h1>Account Management</h1>
+             <a>Visit account management to change password or delete account.</a><br>
+             <a class="special-link" href="/account-management">Here</a>
+            
+        </div>

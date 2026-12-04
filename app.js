@@ -5,11 +5,14 @@ const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const session = require('express-session')
+const cors = require ('cors');
 
 const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
 const authRouter = require('./routes/auth');
 const groceryRouter = require('./routes/grocery');
+const groceryApiRouter = require('./routes/groceryApi');
+
 
 
 let app = express();
@@ -19,6 +22,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
 app.use(logger('dev'));
+app.use(cors(({origin: 'http://localhost:4200', credentials: true })));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -35,7 +39,7 @@ app.use((req,res,next) =>{ // Debug information regarding sessions.
   console.log(req.path,'session:',req.session,'cookie: ',req.headers.cookie)
   next();
 })
-
+app.use('/api/lists', groceryApiRouter);
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/', authRouter);

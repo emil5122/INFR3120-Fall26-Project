@@ -1,0 +1,33 @@
+.error-section {
+    background-color: lightblue;
+    text-align: center;
+    padding: 100px 20px;
+    min-height: 50vh;
+}
+
+.error-section h1 {
+    font-size: 100px;
+    color: royalblue;
+    margin: 0;
+}
+
+.error-section h2 {
+    font-size: 30px;
+}
+
+.error-section p {
+    font-size: 20px;
+    margin-bottom: 28px;
+}
+
+.home-button {
+    background-color: royalblue;
+    color: white;
+    padding: 20px 40px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.home-button:hover {
+    background-color: darkblue;
+}

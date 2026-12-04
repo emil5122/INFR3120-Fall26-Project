@@ -12,8 +12,8 @@ function requireLogin(req, res, next) {
     next()
 }
 
-// GET Routes (Returns pages)
-
+// GET Routes (Returns pages) -: NO LONGER RELEVANT WITH ANGULAR FRONTEND.
+/*
 // Returns the login page.
 router.get('/login', (req, res) => {
     res.render('login', { error: 'none' });
@@ -34,7 +34,7 @@ router.get('/accountmanagement', (req, res) => {
     res.render('accountManagement', { passResetError: 'none', deletionError: 'none' });
 });
 
-
+*/ 
 // POST Routes/API
 
 // Used to create a new user, user must send desired username + password, then check db if username is taken.
@@ -53,15 +53,15 @@ router.post('/auth/register/newUser', async (req, res) => {
             })
             await newUser.save().then( // Debug information after it saves, also lets user know its been created.
                 console.log(newUser),
-                res.render('register', { error: 'Created, you may log in.' }) // Change this later, should not be using error for messages.
+                res.status(200).json("Created, you may log in.")
             )
         }else{
-            res.render('register', { error: 'Username taken, pick a different one.' }); // if we did find a database entry, this username cannot be chosen.
+            res.status(400).json("Username already chosen.")
             return // return just incase res.render doesnt work. (probably redudant)
         }
     }catch(err){
         console.log(err)
-        res.render('register', { error: 'An unknown error occured, please retry.' }); // Responds to the user so we dont leave them hanging in case of error.
+        res.status(500).json("An unknown error has occured.")
     }
 });
 
@@ -75,7 +75,7 @@ router.post('/auth/register/deleteUser', requireLogin, async (req, res) => {
             if(!search){
                 console.log('not found.') // we werent able to find the user.
                 // Wrong password or username. Do not proceed.
-                res.render('accountManagement', { passResetError: 'none', deletionError: 'Incorrect username or password.' });
+                res.status(401).json("Incorrect username or password.")
             }else{
                 console.log('found') // we found an entry in the database with the username, we will now compare passwords.
                 // verify 
@@ -86,15 +86,15 @@ router.post('/auth/register/deleteUser', requireLogin, async (req, res) => {
                     await search.deleteOne() // removes the user account + password from the database.
                     await groceryList.deleteMany({owner:ID}) // purges all lists associated with the user.
 
-                    res.render('accountManagement', { passResetError: 'none', deletionError: 'Deleted' });
+                   res.status(400).json("Account Deleted")
                 }else{ //  Bcrypt returned false, they do not match. The user may not delete the account.
                     // Wrong password or username. Do not proceed.
-                    res.render('accountManagement', { passResetError: 'none', deletionError: 'Incorrect username or password.' });
+                     res.status(401).json("Incorrect username or password.")
                 }
             }
     }catch(err){
         console.error(err)
-         res.render('accountManagement', { passResetError: 'none', deletionError: 'An unknown error has occured.' });
+          res.status(500).json("An unknown error has occured.")
     }
 });
 
@@ -109,7 +109,7 @@ router.post('/auth/register/updateUser', requireLogin, async (req, res) => {
         if(!search){
             console.log('not found.') // we werent able to find the user.
             // Wrong password or username. Do not proceed.
-        res.render('accountManagement', { passResetError: 'Incorrect username or password.', deletionError: 'none' });
+            res.status(401).json("Incorrect username or password.")
         }else{
             console.log('found') // we found an entry in the database with the username, we will now compare passwords.
             // verify 
@@ -118,15 +118,15 @@ router.post('/auth/register/updateUser', requireLogin, async (req, res) => {
                 let hash = await bcrypt.hash(NewUserPassword, saltRounds) // hashes new password before inserting.
                 search.passwordHash = hash 
                 await search.save() // saves the document after altering the hash.
-                res.render('accountManagement', { passResetError: 'Changed password.', deletionError: 'none' }); // responds so they arent left hanging.
+               res.status(200).json("Password changed.")
             }else{ //  Bcrypt returned false, they do not match. The user may not log in.
                 // Wrong password or username. Do not proceed.
-                res.render('accountManagement', { passResetError: 'Incorrect username or password.', deletionError: 'none' });
+                res.status(401).json("Incorrect username or password.")
             }
         }
     }catch(err){
         console.error(err)
-         res.render('accountManagement', { passResetError: 'Unknown error has occured.', deletionError: 'none' });
+          res.status(500).json("An unknown error has occured.")
     }
 });
 
@@ -134,10 +134,11 @@ router.post('/auth/register/updateUser', requireLogin, async (req, res) => {
 router.post('/auth/logout', requireLogin, async (req,res) =>{
     try{
         req.session.destroy() // deletes session.
-        res.redirect('/')
+        console.log(`Destroyed session ${req.session}`)
+        res.status(200).json("Logged out.")
     }catch(err){
         print(err)
-        res.render('logout', { error: 'Error logging out!' });
+        res.status(500).json("An unknown error has occured.")
     }
 })
 
@@ -151,7 +152,7 @@ router.post('/auth/login', async (req, res) => {
         if(!search){
             console.log('not found.') // we werent able to find the user.
             // Wrong password or username. Do not proceed.
-            res.render('login', { error: 'Incorrect Username or Password, Try Again' });
+             res.status(401).json("Incorrect username or password.")
         }else{
             console.log('found') // we found an entry in the database with the username, we will now compare passwords.
             // verify 
@@ -159,18 +160,18 @@ router.post('/auth/login', async (req, res) => {
             if (bcryptResult == true){ // True means they match.
             req.session.userID = search._id // sets session userID to mongodb file.
             req.session.save(() =>{
-                    res.render('login', { error: 'Logged in!' }); // Success
+                    res.status(200).json("Logged in.")
             })
         
             console.log(req.session.userID)
             }else{ //  Bcrypt returned false, they do not match. The user may not log in.
                 // Wrong password or username. Do not proceed.
-                res.render('login', { error: 'Incorrect Username or Password, Try Again' });
+                 res.status(401).json("Incorrect username or password.")
             }
         }
     }catch(err){
         console.error(err)
-        res.render('login', { error: 'An unknown error has occured.' });
+        res.status(500).json("An unknown error has occured.")
 
     }
 

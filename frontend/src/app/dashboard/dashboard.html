@@ -1,1 +1,22 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+  <h1>My Grocery Lists</h1>
+
+  <!-- form to create a new list -->
+  <form (ngSubmit)="addList()">
+    <input name="title" [(ngModel)]="newTitle" placeholder="New list name" />
+    <button type="submit">Create List</button>
+  </form>
+
+  <!--show one card for one list-->
+  @for (list of lists(); track list._id) {
+    <div class="card">
+      <a [routerLink]="['/list', list._id]">{{ list.listTitle }}</a>
+      <!--delte list-->
+      <button class="delete" (click)="deleteList(list._id)">Delete</button>
+    </div>
+    
+  } @empty {
+    <!--for empty list-->
+    <p>No lists yet.</p>
+  }
+</div>

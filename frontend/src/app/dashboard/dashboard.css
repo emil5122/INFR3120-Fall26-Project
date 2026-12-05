@@ -1,0 +1,50 @@
+.dashboard { 
+max-width: 700px; 
+margin: 40px auto; 
+}
+
+h1 { 
+color: #4169E1; 
+}
+
+input { 
+padding: 10px; 
+width: 60%; 
+}
+
+button { 
+padding: 10px 16px; 
+background: #4169E1; 
+color: white; 
+border: none; 
+border-radius: 6px 
+}
+
+/* blue for card */
+.card { 
+display: flex; 
+align-items: center; 
+padding: 15px; 
+margin-top: 10px; 
+background: #ADD8E6; 
+border-radius: 8px; 
+}
+
+.card a { 
+color: black; 
+text-decoration: 
+none; font-size: 20px; 
+font-weight: bold; 
+}
+
+ /*red delete button*/
+.delete { 
+background: #d9534f; 
+margin-left: auto;
+ } 
+
+form { 
+display: flex; 
+gap: 10px; 
+margin-bottom: 20px; 
+}    

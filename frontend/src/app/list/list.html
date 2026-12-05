@@ -1,8 +1,10 @@
 @if (list()) {
   <div class="list-page">
     <a routerLink="/dashboard">← Back</a>
+    <!--the list's name-->
     <h1>{{ list().listTitle }}</h1>
 
+    <!--new items form-->
     <form (ngSubmit)="addItem()">
       <input name="item" [(ngModel)]="newItem" placeholder="Item name" />
       <input name="qty" type="number" [(ngModel)]="newQuantity" class="qty" />
@@ -11,9 +13,14 @@
 
     @for (item of list().listItems; track $index) {
       <div class="item">
-        <input [(ngModel)]="item.itemName" />
-        <input type="number" [(ngModel)]="item.quantity" class="qty" />
+        <!--  edit name and qty-->
+        <input [(ngModel)]="item.itemName" />                  
+        <input type="number" [(ngModel)]="item.quantity" class="qty" />     
+
+        <!--save-->     
         <button (click)="saveList()">Save</button>
+
+        <!--delete-->
         <button class="delete" (click)="deleteItem($index)">Delete</button>
       </div>
     }

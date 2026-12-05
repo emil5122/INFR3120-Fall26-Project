@@ -8,7 +8,7 @@ import { HttpClient } from '@angular/common/http'; // required to send http requ
   templateUrl: './account.html',
 })
 export class Account {
- private http = inject(HttpClient) // provides http to the login service
+ private http = inject(HttpClient) // provides http to the account service
 
   logoutForm = new FormGroup({ // creates a form group to hold all of the form control elements, also is entered into the html form to manage it.
   })

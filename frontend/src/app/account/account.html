@@ -6,7 +6,7 @@
             <a>Press to logout.</a>
 
              <form [formGroup]="logoutForm" (ngSubmit)="submitLogout()"> <!-- Sends to logout endpoint. -->
-                <p><input type="submit" value="Logout"></p>
+                <p><input class="button"  type="submit" value="Logout"></p>
             </form>
 
              @if (infoMessage()){ <!-- Displays server responses -->

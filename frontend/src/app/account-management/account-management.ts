@@ -10,7 +10,7 @@ import { HttpClient } from '@angular/common/http'; // required to send http requ
 })
 export class AccountManagement {
 
-private http = inject(HttpClient) // provides http to the login service
+private http = inject(HttpClient) // provides http to the account management service
   changePassword = new FormGroup({ // password change/reset form group
     UserUsername: new FormControl(''), // creates a form control entry for the username.
     UserPassword:  new FormControl(''), // creates a form control entry for the password.

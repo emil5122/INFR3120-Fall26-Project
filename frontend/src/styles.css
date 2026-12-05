@@ -16,3 +16,19 @@ body.login-page {
 .error{
   color: #ff0000
 }
+
+.button { 
+    padding: 10px 16px; 
+    background: #4169E1; 
+    color: white; 
+    border: none; 
+    border-radius: 6px 
+}
+
+.redButton { 
+    padding: 10px 16px; 
+    background: #e14141; 
+    color: white; 
+    border: none; 
+    border-radius: 6px 
+}

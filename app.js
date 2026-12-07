@@ -26,6 +26,7 @@ app.use(cors({
   origin: 'https://grosherey-frontend.onrender.com',
   credentials: true,
 })) // allows for cross-origin
+app.set('trust proxy', 1) // fixes issues with render and cookies allowing cookies to save between pages.
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -38,8 +39,9 @@ app.use(session({
   resave:false,
   saveUninitialized:false,
   cookie: {
-    sameSite: 'lax',
-    secure: true,
+    sameSite: 'none', // allows cross-site cookies.
+    httpOnly: true, // forces https
+    secure: true, // allows cookis to run on https 
   }
 }));
 

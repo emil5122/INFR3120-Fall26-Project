@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "server": "node ./bin/www",
-    "start": "cd frontend && npm run build"
+    "start": "cd frontend && npm install && npm run build"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

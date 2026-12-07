@@ -48,10 +48,10 @@ app.use((req,res,next) =>{ // Debug information regarding sessions.
   next();
 })
 app.use('/api/lists', groceryApiRouter);
-app.use('/', indexRouter);
-app.use('/users', usersRouter);
+//app.use('/', indexRouter); // LEGACY, angular handles this.
+//app.use('/users', usersRouter); // LEGACY angular handles this
 app.use('/', authRouter);
-app.use('/', groceryRouter);
+//app.use('/', groceryRouter); // LEGACY, angular handles this
 
 
 // catch 404 and forward to error handler

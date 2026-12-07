@@ -33,7 +33,7 @@ private http = inject(HttpClient) // provides http to the account management ser
     this.DeleteIM.set('') // clears the infomessage so new messages can be provided.
     this.DeleteEM.set('') // clears the infomessage so new messages can be provided.
 
-    this.http.post('http://localhost:3000/auth/register/updateUser',this.changePassword.value, {withCredentials: true}).subscribe({ // sends a post request form values.
+    this.http.post('https://infr3120-fall26-project-mcw1.onrender.com/auth/register/updateUser',this.changePassword.value, {withCredentials: true}).subscribe({ // sends a post request form values.
       next: (res) =>{ // handles server responses.
         this.ChangePasswordIM.set("Successfully changed password!") 
       },
@@ -54,7 +54,7 @@ private http = inject(HttpClient) // provides http to the account management ser
     this.DeleteIM.set('') // clears the infomessage so new messages can be provided.
     this.DeleteEM.set('') // clears the infomessage so new messages can be provided.
 
-    this.http.post('http://localhost:3000/auth/register/deleteUser',this.deleteForm.value, {withCredentials: true}).subscribe({ // sends a post request form values.
+    this.http.post('https://infr3120-fall26-project-mcw1.onrender.com/auth/register/deleteUser',this.deleteForm.value, {withCredentials: true}).subscribe({ // sends a post request form values.
       next: (res) =>{ // handles server responses.
         this.DeleteIM.set("Successfully deleted account.") 
       },

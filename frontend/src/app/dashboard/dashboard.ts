@@ -10,7 +10,7 @@ import { RouterLink, Router } from '@angular/router';
   templateUrl: './dashboard.html',
 })
 export class Dashboard {
-  api = 'http://localhost:3000/api/lists'   //address of api
+  api = 'https://infr3120-fall26-project-mcw1.onrender.com/api/lists'   //address of api
   options = { withCredentials: true};
   lists = signal<any[]>([]);     //holds the user's lists
   newTitle = '';

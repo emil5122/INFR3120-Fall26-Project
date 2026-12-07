@@ -10,7 +10,7 @@ import { ActivatedRoute, RouterLink, Router } from '@angular/router';
   templateUrl: './list.html',
 })
 export class List {
-  api = 'http://localhost:3000/api/lists/';      //address of api
+  api = 'https://infr3120-fall26-project-mcw1.onrender.com/api/lists/';      //address of api
   options = { withCredentials: true };
   list = signal<any>(null);
   id = '';

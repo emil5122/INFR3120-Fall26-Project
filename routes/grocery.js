@@ -7,7 +7,7 @@ function requireLogin(req, res, next) {
     if (!req.session.userID) return res.redirect('/login')
     next()
 }
-
+/* LEGACY, groceryAPI handles this.
 // Dashboard show all of the user's lists
 router.get('/dashboard', requireLogin, async (req, res) => {
     let lists = await GroceryList.find({ owner: req.session.userID })
@@ -58,5 +58,5 @@ router.post('/lists/:id/items/:itemId/delete', requireLogin, async (req, res) =>
     await list.save()
     res.redirect('/lists/' + req.params.id)
 })
-
+*/
 module.exports = router

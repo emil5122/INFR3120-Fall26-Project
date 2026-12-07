@@ -24,7 +24,7 @@ export class Register {
     this.infoMessage.set('') // clears the infomessage so new messages can be provided.
     this.errorMessage.set('') // clears the infomessage so new messages can be provided.
 
-    this.http.post('http://localhost:3000/auth/register/newUser', this.registerForm.value, {withCredentials: true}).subscribe({ // sends a http post request with the form value and subscribes so we can respond when the server responds.
+    this.http.post('https://infr3120-fall26-project-mcw1.onrender.com/auth/register/newUser', this.registerForm.value, {withCredentials: true}).subscribe({ // sends a http post request with the form value and subscribes so we can respond when the server responds.
        next: (res) =>{ // handles server responses.
         this.infoMessage.set("Successfully registered, you may login.") 
        },

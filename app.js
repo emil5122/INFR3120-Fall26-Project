@@ -23,7 +23,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
 app.use(cors({
-  origin: 'http://localhost:4200',
+  origin: 'https://infr3120-fall26-project-mcw1.onrender.com/',
   credentials: true,
 })) // allows for cross-origin
 app.use(logger('dev'));
@@ -39,7 +39,7 @@ app.use(session({
   saveUninitialized:false,
   cookie: {
     sameSite: 'lax',
-    secure: false,
+    secure: true,
   }
 }));
 

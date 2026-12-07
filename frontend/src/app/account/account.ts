@@ -22,7 +22,7 @@ export class Account {
     this.infoMessage.set('') // clears the infomessage so new messages can be provided.
     this.errorMessage.set('') // clears the infomessage so new messages can be provided.
 
-    this.http.post('https://infr3120-fall26-project-mcw1.onrender.com//auth/logout','', {withCredentials: true}).subscribe({ // sends a post request with an empty body to logout api.
+    this.http.post('https://infr3120-fall26-project-mcw1.onrender.com/auth/logout','', {withCredentials: true}).subscribe({ // sends a post request with an empty body to logout api.
        next: (res) =>{ // handles server responses.
         this.infoMessage.set("Successfully logged out!") 
        },
